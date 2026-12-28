@@ -38,3 +38,20 @@
     for (var j = 0; j < els.length; j++) els[j].classList.add('in');
   }
 })();
+
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vids = document.querySelectorAll('.gal-vid');
+  for (var i = 0; i < vids.length; i++) {
+    (function (v) {
+      var row = v.closest('.gal');
+      if (!row) return;
+      function play() { if (reduce) return; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      function stop() { try { v.pause(); v.currentTime = 0; } catch (e) {} }
+      row.addEventListener('mouseenter', play);
+      row.addEventListener('mouseleave', stop);
+      row.addEventListener('focusin', play);
+      row.addEventListener('focusout', stop);
+    })(vids[i]);
+  }
+})();
