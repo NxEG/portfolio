@@ -100,8 +100,10 @@ html[lang="en"] .brand b { font-family: "Instrument Serif", Georgia, serif; font
 .lang { display: flex; border: 1px solid var(--rule); border-radius: 999px; overflow: hidden; }
 .lang button {
   font: inherit; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase;
-  padding: 6px 11px; background: none; border: 0; cursor: pointer; color: var(--muted);
+  min-width: 38px; line-height: 1.4;
+  padding: 6px 10px; background: none; border: 0; cursor: pointer; color: var(--muted);
 }
+.lang button[data-lang="ar"] { font-size: 14px; letter-spacing: 0; }
 .lang button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .lang button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 
@@ -196,7 +198,8 @@ html[lang="ar"] .work-row .field { letter-spacing: .04em; font-size: 12px; }
 .work-row:hover { background: var(--paper-2); }
 .work-row:hover h3 { text-decoration: underline; text-underline-offset: .14em; text-decoration-thickness: 1px; }
 .work-row:hover .arrow { transform: translateX(-6px); }
-html[lang="en"] .work-row:hover .arrow { transform: translateX(6px); }
+html[lang="en"] .work-row .arrow { transform: scaleX(-1); }
+html[lang="en"] .work-row:hover .arrow { transform: scaleX(-1) translateX(-6px); }
 .work-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
 /* Fields list -------------------------------------------------------------- */
